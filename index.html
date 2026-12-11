@@ -1,0 +1,981 @@
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Bricks Restaurant | Live Music & Georgian Culinary Excellence in Tbilisi</title>
+    <!-- Tailwind CSS CDN -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Font Awesome Icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@400;600;700;800&family=Plus+Jakarta+Sans:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        brick: {
+                            950: '#141010',
+                            900: '#1e1919',
+                            800: '#2c2220',
+                            700: '#3e2e2a',
+                            600: '#8c3a2b',
+                            500: '#b84a39',
+                            400: '#d9624c',
+                        },
+                        amberGold: {
+                            300: '#f8e4a0',
+                            400: '#e6c86e',
+                            500: '#d4af37',
+                            600: '#b38f24',
+                        },
+                        slateDark: '#1a1c1e',
+                        cardDark: '#22252a',
+                    },
+                    fontFamily: {
+                        serif: ['Cinzel', 'serif'],
+                        sans: ['Plus Jakarta Sans', 'sans-serif'],
+                    }
+                }
+            }
+        }
+    </script>
+    <style>
+        /* Custom scrollbars and ambient glowing elements */
+        ::-webkit-scrollbar {
+            width: 8px;
+        }
+        ::-webkit-scrollbar-track {
+            background: #141010;
+        }
+        ::-webkit-scrollbar-thumb {
+            background: #3e2e2a;
+            border-radius: 4px;
+        }
+        ::-webkit-scrollbar-thumb:hover {
+            background: #d4af37;
+        }
+
+        .brick-pattern {
+            background-color: #141010;
+            background-image: radial-gradient(rgba(184, 74, 57, 0.15) 1px, transparent 0);
+            background-size: 24px 24px;
+        }
+
+        .amber-glow {
+            box-shadow: 0 0 25px rgba(212, 175, 55, 0.2);
+        }
+
+        .brick-border-glow {
+            box-shadow: 0 0 20px rgba(184, 74, 57, 0.15);
+        }
+
+        .hero-overlay {
+            background: linear-gradient(180deg, rgba(20, 16, 16, 0.5) 0%, rgba(20, 16, 16, 0.85) 75%, rgba(20, 16, 16, 1) 100%);
+        }
+    </style>
+</head>
+<body class="bg-brick-950 text-stone-200 font-sans antialiased selection:bg-amberGold-500 selection:text-brick-950">
+
+    <!-- TOP ANNOUNCEMENT BAR -->
+    <div class="bg-brick-800/90 text-stone-200 text-xs sm:text-sm py-2 px-4 text-center border-b border-brick-600/30 flex justify-center items-center gap-3">
+        <span class="inline-flex items-center gap-1.5 bg-amberGold-500/20 text-amberGold-400 px-2.5 py-0.5 rounded-full text-[11px] font-semibold border border-amberGold-500/30">
+            <i class="fa-solid fa-music text-xs animate-pulse"></i> LIVE MUSIC NIGHTLY
+        </span>
+        <span class="hidden sm:inline">Join us at 17 Wine Rise for Acoustic Guitars & Classic Georgian Tunes from 8:00 PM</span>
+        <button onclick="openModal()" class="underline font-semibold hover:text-amberGold-400 transition-colors ml-2">Book Table</button>
+    </div>
+
+    <!-- NAVIGATION HEADER -->
+    <header class="sticky top-0 z-40 bg-brick-950/90 backdrop-blur-md border-b border-brick-800/60 transition-all duration-300" id="main-header">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-20 flex items-center justify-between">
+            
+            <!-- Brand Logo -->
+            <a href="#" class="flex items-center gap-3 group">
+                <div class="w-10 h-10 rounded-xl border border-amberGold-500/50 bg-brick-900 flex items-center justify-center text-amberGold-400 group-hover:border-amberGold-400 group-hover:scale-105 transition-all shadow-md">
+                    <i class="fa-solid fa-cubes text-lg"></i>
+                </div>
+                <div class="flex flex-col">
+                    <span class="font-serif text-2xl tracking-wider text-white group-hover:text-amberGold-300 transition-colors font-bold">BRICKS</span>
+                    <span class="text-[9px] uppercase tracking-widest text-brick-400 font-semibold -mt-1">Restaurant · Tbilisi</span>
+                </div>
+            </a>
+
+            <!-- Desktop Nav Links -->
+            <nav class="hidden md:flex items-center space-x-8 text-sm font-medium tracking-wide">
+                <a href="#about" class="text-stone-300 hover:text-amberGold-400 transition-colors">Vibe & Story</a>
+                <a href="#menu" class="text-stone-300 hover:text-amberGold-400 transition-colors">Menu Highlights</a>
+                <a href="#live-music" class="text-stone-300 hover:text-amberGold-400 transition-colors">Live Music</a>
+                <a href="#reviews" class="text-stone-300 hover:text-amberGold-400 transition-colors">Reviews</a>
+                <a href="#contact" class="text-stone-300 hover:text-amberGold-400 transition-colors">Location</a>
+            </nav>
+
+            <!-- CTA Actions -->
+            <div class="hidden sm:flex items-center gap-4">
+                <a href="https://glovoapp.com" target="_blank" rel="noopener" class="px-4 py-2 text-xs uppercase tracking-wider font-semibold text-amber-300 bg-amber-950/40 border border-amber-500/30 rounded-full hover:bg-amber-900/50 transition-all flex items-center gap-2">
+                    <i class="fa-solid fa-motorcycle text-amber-400"></i> Glovo
+                </a>
+                <button onclick="openModal()" class="px-5 py-2.5 text-xs uppercase tracking-widest font-bold text-brick-950 bg-gradient-to-r from-amberGold-400 to-amberGold-500 rounded-full shadow-lg hover:shadow-amberGold-500/20 hover:brightness-110 active:scale-95 transition-all">
+                    Reserve Table
+                </button>
+            </div>
+
+            <!-- Mobile Menu Toggle -->
+            <button id="mobile-menu-btn" onclick="toggleMobileMenu()" class="md:hidden p-2 text-stone-300 hover:text-white focus:outline-none">
+                <i class="fa-solid fa-bars text-xl" id="menu-icon"></i>
+            </button>
+        </div>
+
+        <!-- Mobile Drawer Menu -->
+        <div id="mobile-menu" class="hidden md:hidden bg-brick-900 border-b border-brick-800 px-6 py-6 space-y-4 shadow-2xl">
+            <a href="#about" onclick="toggleMobileMenu()" class="block text-base text-stone-200 hover:text-amberGold-400">Vibe & Story</a>
+            <a href="#menu" onclick="toggleMobileMenu()" class="block text-base text-stone-200 hover:text-amberGold-400">Menu Highlights</a>
+            <a href="#live-music" onclick="toggleMobileMenu()" class="block text-base text-stone-200 hover:text-amberGold-400">Live Music</a>
+            <a href="#reviews" onclick="toggleMobileMenu()" class="block text-base text-stone-200 hover:text-amberGold-400">Reviews</a>
+            <a href="#contact" onclick="toggleMobileMenu()" class="block text-base text-stone-200 hover:text-amberGold-400">Location</a>
+            <div class="pt-4 border-t border-white/10 flex flex-col gap-3">
+                <button onclick="toggleMobileMenu(); openModal();" class="w-full py-3 text-center text-xs uppercase tracking-widest font-bold text-brick-950 bg-amberGold-400 rounded-lg">
+                    Reserve Table
+                </button>
+                <a href="https://glovoapp.com" target="_blank" class="w-full py-3 text-center text-xs uppercase tracking-widest font-semibold text-amber-300 bg-amber-950/60 border border-amber-500/30 rounded-lg flex items-center justify-center gap-2">
+                    <i class="fa-solid fa-motorcycle"></i> Order on Glovo
+                </a>
+            </div>
+        </div>
+    </header>
+
+    <!-- HERO SECTION -->
+    <section class="relative min-h-[90vh] flex items-center justify-center overflow-hidden">
+        <!-- Background Imagery -->
+        <div class="absolute inset-0 z-0">
+            <img src="https://images.unsplash.com/photo-1517248135467-4c7edcad34c4?auto=format&fit=crop&q=80&w=2000" alt="Bricks Restaurant Interior" class="w-full h-full object-cover object-center scale-105" />
+            <div class="absolute inset-0 hero-overlay"></div>
+        </div>
+
+        <div class="relative z-10 max-w-5xl mx-auto px-4 text-center py-20 flex flex-col items-center">
+            
+            <!-- Rating & Live Music Badges -->
+            <div class="flex flex-wrap items-center justify-center gap-3 mb-6">
+                <div class="inline-flex items-center gap-2 px-4 py-1.5 rounded-full bg-brick-900/80 border border-amberGold-500/40 text-amberGold-400 text-xs font-semibold uppercase tracking-widest backdrop-blur-md">
+                    <i class="fa-solid fa-star text-amberGold-400"></i> 4.7 ★ (203+ Reviews)
+                </div>
+                <div class="inline-flex items-center gap-2 px-4 py-1.5 rounded-full bg-brick-600/60 border border-brick-500 text-stone-100 text-xs font-semibold uppercase tracking-widest backdrop-blur-md">
+                    <i class="fa-solid fa-wine-glass text-brick-400"></i> 17 Wine Rise, Tbilisi
+                </div>
+            </div>
+
+            <!-- Main Heading -->
+            <h1 class="font-serif text-5xl sm:text-6xl md:text-7xl font-bold tracking-tight text-white mb-6 leading-tight">
+                Where Tbilisi's Rich Flavors <br/>
+                <span class="italic font-normal text-amberGold-400">Meet Live Acoustic Melodies</span>
+            </h1>
+
+            <p class="max-w-2xl text-stone-300 text-base sm:text-lg mb-10 leading-relaxed font-light">
+                Immerse yourself in rustic brick charm, sizzling Georgian specialties like creamy <strong class="text-white">Chkmeruli</strong> & <strong class="text-white">Odjakhuri</strong>, wood-fired pizza, and curated Kakhetian natural wines.
+            </p>
+
+            <!-- Call to Actions -->
+            <div class="flex flex-col sm:flex-row items-center justify-center gap-4 w-full sm:w-auto">
+                <button onclick="openModal()" class="w-full sm:w-auto px-8 py-4 text-xs uppercase tracking-widest font-bold text-brick-950 bg-gradient-to-r from-amberGold-400 to-amberGold-500 rounded-full shadow-xl hover:shadow-amberGold-500/20 hover:scale-105 transition-all">
+                    Reserve Table
+                </button>
+                <a href="#menu" class="w-full sm:w-auto px-8 py-4 text-xs uppercase tracking-widest font-semibold text-stone-200 bg-brick-900/80 border border-brick-700 rounded-full hover:bg-brick-800 hover:border-amberGold-500/50 transition-all backdrop-blur-md">
+                    Explore Menu Highlights
+                </a>
+            </div>
+
+            <!-- Quick Key Highlights Bar -->
+            <div class="mt-16 grid grid-cols-2 md:grid-cols-4 gap-6 pt-10 border-t border-white/10 w-full max-w-4xl text-center">
+                <div>
+                    <span class="text-amberGold-400 font-serif text-2xl block font-bold">20 – 60 ₾</span>
+                    <span class="text-[11px] text-stone-400 uppercase tracking-wider">Avg. Per Person</span>
+                </div>
+                <div>
+                    <span class="text-amberGold-400 font-serif text-2xl block font-bold">Nightly</span>
+                    <span class="text-[11px] text-stone-400 uppercase tracking-wider">Live Music Acts</span>
+                </div>
+                <div>
+                    <span class="text-amberGold-400 font-serif text-2xl block font-bold">11:00 AM</span>
+                    <span class="text-[11px] text-stone-400 uppercase tracking-wider">Open Till Midnight</span>
+                </div>
+                <div>
+                    <span class="text-amberGold-400 font-serif text-2xl block font-bold">Wine Rise</span>
+                    <span class="text-[11px] text-stone-400 uppercase tracking-wider">Historic Old Tbilisi</span>
+                </div>
+            </div>
+
+        </div>
+    </section>
+
+    <!-- VIBE & ABOUT SECTION -->
+    <section id="about" class="py-24 bg-brick-900/60 relative brick-pattern">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="grid grid-cols-1 lg:grid-cols-2 gap-12 lg:gap-16 items-center">
+                
+                <!-- Text Story -->
+                <div class="space-y-6">
+                    <div class="inline-flex items-center gap-2 text-amberGold-400 text-xs font-semibold uppercase tracking-widest">
+                        <span class="w-8 h-[1px] bg-amberGold-400"></span>
+                        Authentic Tbilisi Experience
+                    </div>
+                    <h2 class="font-serif text-4xl sm:text-5xl text-white font-bold leading-tight">
+                        Exposed Brick Cellar Aesthetic with Warm Modern Soul
+                    </h2>
+                    <p class="text-stone-300 text-base leading-relaxed">
+                        Perched on historic <strong>Wine Rise (17 Wine Rise, Tbilisi)</strong>, Bricks Restaurant combines the warmth of traditional brick architecture with contemporary culinary craftsmanship.
+                    </p>
+                    <p class="text-stone-300 text-base leading-relaxed">
+                        From sizzling traditional dishes served in earthenware pans to crispy hand-crafted Margherita pizza and aromatic herb soups, our kitchen brings together local Georgian heritage with global comfort favorites.
+                    </p>
+
+                    <!-- Feature Grid -->
+                    <div class="grid grid-cols-2 gap-4 pt-4">
+                        <div class="p-4 rounded-xl bg-brick-950/80 border border-brick-800 flex items-start gap-3">
+                            <i class="fa-solid fa-guitar text-amberGold-400 text-lg mt-1"></i>
+                            <div>
+                                <h4 class="text-white font-semibold text-sm">Live Music Nightly</h4>
+                                <p class="text-xs text-stone-400">Acoustic guitars, folk polyphony, and soft jazz sets.</p>
+                            </div>
+                        </div>
+                        <div class="p-4 rounded-xl bg-brick-950/80 border border-brick-800 flex items-start gap-3">
+                            <i class="fa-solid fa-wine-bottle text-brick-400 text-lg mt-1"></i>
+                            <div>
+                                <h4 class="text-white font-semibold text-sm">Fine Georgian Wines</h4>
+                                <p class="text-xs text-stone-400">Curated Qvevri amber and rich Saperavi reds.</p>
+                            </div>
+                        </div>
+                        <div class="p-4 rounded-xl bg-brick-950/80 border border-brick-800 flex items-start gap-3">
+                            <i class="fa-solid fa-fire text-amber-500 text-lg mt-1"></i>
+                            <div>
+                                <h4 class="text-white font-semibold text-sm">Wood-Fired Pizza</h4>
+                                <p class="text-xs text-stone-400">Fresh dough, rich mozzarella, and authentic sauces.</p>
+                            </div>
+                        </div>
+                        <div class="p-4 rounded-xl bg-brick-950/80 border border-brick-800 flex items-start gap-3">
+                            <i class="fa-solid fa-coins text-amberGold-400 text-lg mt-1"></i>
+                            <div>
+                                <h4 class="text-white font-semibold text-sm">Great Value</h4>
+                                <p class="text-xs text-stone-400">Generous portions priced between 20–60 ₾ per person.</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Imagery Collage -->
+                <div class="grid grid-cols-2 gap-4 relative">
+                    <div class="space-y-4">
+                        <div class="rounded-2xl overflow-hidden border border-brick-700/60 shadow-2xl relative group">
+                            <img src="https://images.unsplash.com/photo-1555396273-367ea4eb4db5?auto=format&fit=crop&q=80&w=800" alt="Georgian Chkmeruli Dish" class="w-full h-64 object-cover group-hover:scale-105 transition-transform duration-500">
+                            <div class="absolute bottom-3 left-3 bg-brick-950/90 backdrop-blur px-3 py-1 rounded-full text-xs text-stone-200">Sizzling Garlic Chkmeruli</div>
+                        </div>
+                        <div class="rounded-2xl overflow-hidden border border-brick-700/60 shadow-2xl relative group">
+                            <img src="https://images.unsplash.com/photo-1513104890138-7c749659a591?auto=format&fit=crop&q=80&w=800" alt="Wood-fired Pizza" class="w-full h-44 object-cover group-hover:scale-105 transition-transform duration-500">
+                            <div class="absolute bottom-3 left-3 bg-brick-950/90 backdrop-blur px-3 py-1 rounded-full text-xs text-stone-200">Fresh Wood-Fired Pizza</div>
+                        </div>
+                    </div>
+                    <div class="space-y-4 pt-8">
+                        <div class="rounded-2xl overflow-hidden border border-brick-700/60 shadow-2xl relative group">
+                            <img src="https://images.unsplash.com/photo-1510812431401-41d2bd2722f3?auto=format&fit=crop&q=80&w=800" alt="Georgian Wine Cellar" class="w-full h-44 object-cover group-hover:scale-105 transition-transform duration-500">
+                            <div class="absolute bottom-3 left-3 bg-brick-950/90 backdrop-blur px-3 py-1 rounded-full text-xs text-stone-200">Wine Rise Selection</div>
+                        </div>
+                        <div class="rounded-2xl overflow-hidden border border-brick-700/60 shadow-2xl relative group">
+                            <img src="https://images.unsplash.com/photo-1511671782779-c97d3d27a1d4?auto=format&fit=crop&q=80&w=800" alt="Live Music Atmosphere" class="w-full h-64 object-cover group-hover:scale-105 transition-transform duration-500">
+                            <div class="absolute bottom-3 left-3 bg-brick-950/90 backdrop-blur px-3 py-1 rounded-full text-xs text-stone-200">Acoustic Music Evenings</div>
+                        </div>
+                    </div>
+                </div>
+
+            </div>
+        </div>
+    </section>
+
+    <!-- INTERACTIVE MENU SECTION -->
+    <section id="menu" class="py-24 bg-brick-950 relative">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            
+            <div class="text-center max-w-3xl mx-auto mb-12 space-y-4">
+                <span class="text-amberGold-400 text-xs font-semibold uppercase tracking-widest block">Menu Highlights</span>
+                <h2 class="font-serif text-4xl sm:text-5xl text-white font-bold">Culinary Delights at Bricks</h2>
+                <p class="text-stone-300 text-sm sm:text-base font-light">
+                    Explore our guest-favorite Georgian signature specialties alongside wood-fired pizza and rich wine pairings.
+                </p>
+            </div>
+
+            <!-- Filter Tabs -->
+            <div class="flex flex-wrap items-center justify-center gap-2 sm:gap-3 mb-12" id="menu-tabs">
+                <button onclick="filterMenu('all')" class="menu-tab active px-5 py-2.5 rounded-full text-xs uppercase tracking-wider font-bold border transition-all bg-amberGold-500 text-brick-950 border-amberGold-500" data-cat="all">
+                    All Dishes
+                </button>
+                <button onclick="filterMenu('georgian')" class="menu-tab px-5 py-2.5 rounded-full text-xs uppercase tracking-wider font-semibold border border-brick-800 text-stone-300 hover:border-amberGold-500/50 hover:text-white transition-all" data-cat="georgian">
+                    <i class="fa-solid fa-fire-flame-curved text-amber-400 mr-1"></i> Georgian Classics
+                </button>
+                <button onclick="filterMenu('pizza')" class="menu-tab px-5 py-2.5 rounded-full text-xs uppercase tracking-wider font-semibold border border-brick-800 text-stone-300 hover:border-amberGold-500/50 hover:text-white transition-all" data-cat="pizza">
+                    Wood-fired & Pizza
+                </button>
+                <button onclick="filterMenu('soups')" class="menu-tab px-5 py-2.5 rounded-full text-xs uppercase tracking-wider font-semibold border border-brick-800 text-stone-300 hover:border-amberGold-500/50 hover:text-white transition-all" data-cat="soups">
+                    Soups & Mains
+                </button>
+                <button onclick="filterMenu('drinks')" class="menu-tab px-5 py-2.5 rounded-full text-xs uppercase tracking-wider font-semibold border border-brick-800 text-stone-300 hover:border-amberGold-500/50 hover:text-white transition-all" data-cat="drinks">
+                    Wines & Cocktails
+                </button>
+            </div>
+
+            <!-- Menu Grid -->
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-6 lg:gap-8" id="menu-grid">
+                
+                <!-- Item 1: Chkmeruli -->
+                <div class="menu-card georgian p-6 rounded-2xl bg-cardDark border border-brick-800 hover:border-amberGold-500/40 transition-all flex flex-col justify-between cursor-pointer" onclick="openDishModal('Chkmeruli (ჩქმერული)', '28 ₾', 'Tender roasted chicken simmered in a creamy garlic and butter reduction served bubbling hot in a traditional clay pan.', 'Popular', 'https://images.unsplash.com/photo-1555396273-367ea4eb4db5?auto=format&fit=crop&q=80&w=800')">
+                    <div>
+                        <div class="flex justify-between items-start mb-2">
+                            <h3 class="font-serif text-2xl text-white font-semibold">
+                                Chicken Chkmeruli <span class="text-xs font-sans text-amberGold-400 font-normal">/ ჩქმერული</span>
+                            </h3>
+                            <span class="text-amberGold-400 font-serif text-xl font-bold">28 ₾</span>
+                        </div>
+                        <p class="text-stone-400 text-sm mb-4">Roasted chicken in rich creamy garlic sauce served in an authentic ketsi clay pan.</p>
+                    </div>
+                    <div class="flex items-center justify-between border-t border-brick-800 pt-3">
+                        <span class="px-2.5 py-0.5 rounded text-[10px] bg-amber-500/10 text-amber-400 border border-amber-500/20 uppercase font-semibold">★ Popular Highlight</span>
+                        <span class="text-xs text-amberGold-400 hover:underline">View Details <i class="fa-solid fa-arrow-right text-[10px] ml-1"></i></span>
+                    </div>
+                </div>
+
+                <!-- Item 2: Pizza Margherita -->
+                <div class="menu-card pizza p-6 rounded-2xl bg-cardDark border border-brick-800 hover:border-amberGold-500/40 transition-all flex flex-col justify-between cursor-pointer" onclick="openDishModal('Pizza Margherita (პიცა მარგარიტა)', '24 ₾', 'Hand-stretched dough baked in wood fire with rich San Marzano tomato sauce, fresh mozzarella cheese, and fragrant basil leaves.', 'Popular', 'https://images.unsplash.com/photo-1513104890138-7c749659a591?auto=format&fit=crop&q=80&w=800')">
+                    <div>
+                        <div class="flex justify-between items-start mb-2">
+                            <h3 class="font-serif text-2xl text-white font-semibold">
+                                Pizza Margherita <span class="text-xs font-sans text-amberGold-400 font-normal">/ მარგარიტა</span>
+                            </h3>
+                            <span class="text-amberGold-400 font-serif text-xl font-bold">24 ₾</span>
+                        </div>
+                        <p class="text-stone-400 text-sm mb-4">Crispy wood-fired sourdough crust topped with rich tomato passata, mozzarella & fresh basil.</p>
+                    </div>
+                    <div class="flex items-center justify-between border-t border-brick-800 pt-3">
+                        <span class="px-2.5 py-0.5 rounded text-[10px] bg-amber-500/10 text-amber-400 border border-amber-500/20 uppercase font-semibold">★ Guest Favorite</span>
+                        <span class="text-xs text-amberGold-400 hover:underline">View Details <i class="fa-solid fa-arrow-right text-[10px] ml-1"></i></span>
+                    </div>
+                </div>
+
+                <!-- Item 3: Khachapuri with Chicken & Rice -->
+                <div class="menu-card georgian p-6 rounded-2xl bg-cardDark border border-brick-800 hover:border-amberGold-500/40 transition-all flex flex-col justify-between cursor-pointer" onclick="openDishModal('Khachapuri with Chicken & Rice', '26 ₾', 'Bricks special twist on traditional Georgian cheese bread stuffed with seasoned chicken strips, aromatic steamed rice, and melted Sulguni cheese.', 'Chef Special', 'https://images.unsplash.com/photo-1608897013039-887f21d8c804?auto=format&fit=crop&q=80&w=800')">
+                    <div>
+                        <div class="flex justify-between items-start mb-2">
+                            <h3 class="font-serif text-2xl text-white font-semibold">Khachapuri with Chicken & Rice</h3>
+                            <span class="text-amberGold-400 font-serif text-xl font-bold">26 ₾</span>
+                        </div>
+                        <p class="text-stone-400 text-sm mb-4">Signature house pastry filled with spiced tender chicken, fragrant rice, and gooey Sulguni cheese.</p>
+                    </div>
+                    <div class="flex items-center justify-between border-t border-brick-800 pt-3">
+                        <span class="px-2.5 py-0.5 rounded text-[10px] bg-brick-500/20 text-brick-400 border border-brick-500/30 uppercase font-semibold">Bricks Special</span>
+                        <span class="text-xs text-amberGold-400 hover:underline">View Details <i class="fa-solid fa-arrow-right text-[10px] ml-1"></i></span>
+                    </div>
+                </div>
+
+                <!-- Item 4: Odjakhuri / Beef Stew -->
+                <div class="menu-card georgian soups p-6 rounded-2xl bg-cardDark border border-brick-800 hover:border-amberGold-500/40 transition-all flex flex-col justify-between cursor-pointer" onclick="openDishModal('Sizzling Odjakhuri (ოჯახური)', '30 ₾', 'Pan-fried marinated pork or beef with crispy roasted golden potatoes, onions, garlic, and wild Georgian mountain spices.', 'Traditional', 'https://images.unsplash.com/photo-1544025162-d76694265947?auto=format&fit=crop&q=80&w=800')">
+                    <div>
+                        <div class="flex justify-between items-start mb-2">
+                            <h3 class="font-serif text-2xl text-white font-semibold">
+                                Sizzling Odjakhuri <span class="text-xs font-sans text-amberGold-400 font-normal">/ ოჯახური</span>
+                            </h3>
+                            <span class="text-amberGold-400 font-serif text-xl font-bold">30 ₾</span>
+                        </div>
+                        <p class="text-stone-400 text-sm mb-4">Pan-seared marinated pork or beef with crispy potatoes, garlic, caramelized onions, and herbs.</p>
+                    </div>
+                    <div class="flex items-center justify-between border-t border-brick-800 pt-3">
+                        <span class="px-2.5 py-0.5 rounded text-[10px] bg-amber-500/10 text-amber-400 border border-amber-500/20 uppercase font-semibold">Traditional Feast</span>
+                        <span class="text-xs text-amberGold-400 hover:underline">View Details <i class="fa-solid fa-arrow-right text-[10px] ml-1"></i></span>
+                    </div>
+                </div>
+
+                <!-- Item 5: Creamy Soup with Fresh Herbs -->
+                <div class="menu-card soups p-6 rounded-2xl bg-cardDark border border-brick-800 hover:border-amberGold-500/40 transition-all flex flex-col justify-between cursor-pointer" onclick="openDishModal('Cremige Suppe Mit Frischen Kräutern', '18 ₾', 'Silky velocity velvet herb soup cooked with fresh cilantro, parsley, cream, croutons, and aromatic olive oil.', 'Vegetarian', 'https://images.unsplash.com/photo-1547592166-23ac45744acd?auto=format&fit=crop&q=80&w=800')">
+                    <div>
+                        <div class="flex justify-between items-start mb-2">
+                            <h3 class="font-serif text-2xl text-white font-semibold">Creamy Herb Soup</h3>
+                            <span class="text-amberGold-400 font-serif text-xl font-bold">18 ₾</span>
+                        </div>
+                        <p class="text-stone-400 text-sm mb-4">Velvety vegetable soup blended with fresh garden herbs, cream, and garlic croutons.</p>
+                    </div>
+                    <div class="flex items-center justify-between border-t border-brick-800 pt-3">
+                        <span class="px-2.5 py-0.5 rounded text-[10px] bg-green-500/10 text-green-400 border border-green-500/20 uppercase font-semibold">Vegetarian</span>
+                        <span class="text-xs text-amberGold-400 hover:underline">View Details <i class="fa-solid fa-arrow-right text-[10px] ml-1"></i></span>
+                    </div>
+                </div>
+
+                <!-- Item 6: Fine Georgian Wine & Drinks -->
+                <div class="menu-card drinks p-6 rounded-2xl bg-cardDark border border-brick-800 hover:border-amberGold-500/40 transition-all flex flex-col justify-between cursor-pointer" onclick="openDishModal('Georgian Wine Selection & Cocktails', 'From 15 ₾', 'Selected Qvevri amber wines, rich Kakhetian Saperavi reds, craft cocktails, and local spirits.', 'Beverage', 'https://images.unsplash.com/photo-1510812431401-41d2bd2722f3?auto=format&fit=crop&q=80&w=800')">
+                    <div>
+                        <div class="flex justify-between items-start mb-2">
+                            <h3 class="font-serif text-2xl text-white font-semibold">Georgian Qvevri Wines</h3>
+                            <span class="text-amberGold-400 font-serif text-xl font-bold">15 ₾ / Glass</span>
+                        </div>
+                        <p class="text-stone-400 text-sm mb-4">Natural Saperavi, Rkatsiteli amber wine, and house artisan cocktail recipes.</p>
+                    </div>
+                    <div class="flex items-center justify-between border-t border-brick-800 pt-3">
+                        <span class="px-2.5 py-0.5 rounded text-[10px] bg-purple-500/10 text-purple-300 border border-purple-500/20 uppercase font-semibold">Natural Wine</span>
+                        <span class="text-xs text-amberGold-400 hover:underline">View Details <i class="fa-solid fa-arrow-right text-[10px] ml-1"></i></span>
+                    </div>
+                </div>
+
+            </div>
+
+            <!-- Glovo Delivery Card -->
+            <div class="mt-14 rounded-2xl bg-gradient-to-r from-amber-950/60 via-brick-900 to-amber-950/60 border border-amber-500/30 p-8 flex flex-col md:flex-row items-center justify-between gap-6">
+                <div class="flex items-center gap-5">
+                    <div class="w-14 h-14 rounded-2xl bg-amber-500 text-brick-950 flex items-center justify-center text-2xl font-bold flex-shrink-0">
+                        <i class="fa-solid fa-truck-fast"></i>
+                    </div>
+                    <div>
+                        <h4 class="font-serif text-2xl text-white font-semibold mb-1">Craving Bricks at Home?</h4>
+                        <p class="text-stone-300 text-sm">Get our hot Chkmeruli, wood-fired pizza, and sides delivered straight to your door via Glovo.</p>
+                    </div>
+                </div>
+                <a href="https://glovoapp.com" target="_blank" rel="noopener" class="px-6 py-3 bg-amber-500 hover:bg-amber-400 text-brick-950 font-bold rounded-full text-xs uppercase tracking-widest transition-all whitespace-nowrap shadow-lg">
+                    Order via Glovo <i class="fa-solid fa-arrow-right ml-2"></i>
+                </a>
+            </div>
+
+        </div>
+    </section>
+
+    <!-- LIVE MUSIC & ATMOSPHERE SECTION -->
+    <section id="live-music" class="py-24 bg-brick-900/40 relative border-t border-b border-brick-800">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="grid grid-cols-1 lg:grid-cols-12 gap-12 items-center">
+                
+                <div class="lg:col-span-6 space-y-6">
+                    <div class="inline-flex items-center gap-2 text-amberGold-400 text-xs font-semibold uppercase tracking-widest">
+                        <i class="fa-solid fa-compact-disc animate-spin" style="animation-duration: 6s;"></i> Nightly Evening Performances
+                    </div>
+                    <h2 class="font-serif text-4xl sm:text-5xl text-white font-bold leading-tight">
+                        Acoustic Tunes & Georgian Melodies
+                    </h2>
+                    <p class="text-stone-300 text-base leading-relaxed">
+                        Every evening at <strong>Bricks Restaurant</strong>, the soft glow of warm ambient lighting sets the stage for live music. Enjoy talented local acoustic guitarists, soulful jazz, and traditional Georgian polyphonic songs as you dine.
+                    </p>
+
+                    <!-- Weekly Music Schedule Card -->
+                    <div class="space-y-3 pt-2">
+                        <h4 class="text-white font-serif text-lg font-semibold">Weekly Music Lineup (8:00 PM – 11:00 PM):</h4>
+                        
+                        <div class="p-3.5 rounded-xl bg-brick-950/90 border border-brick-800 flex justify-between items-center">
+                            <div class="flex items-center gap-3">
+                                <i class="fa-solid fa-guitar text-amberGold-400"></i>
+                                <div>
+                                    <span class="block text-white text-sm font-semibold">Acoustic Guitar & Vocals</span>
+                                    <span class="text-xs text-stone-400">Monday – Thursday</span>
+                                </div>
+                            </div>
+                            <span class="text-xs text-amberGold-400 font-semibold bg-amberGold-500/10 px-3 py-1 rounded-full border border-amberGold-500/20">Daily</span>
+                        </div>
+
+                        <div class="p-3.5 rounded-xl bg-brick-950/90 border border-brick-800 flex justify-between items-center">
+                            <div class="flex items-center gap-3">
+                                <i class="fa-solid fa-drum-steel-pan text-brick-400"></i>
+                                <div>
+                                    <span class="block text-white text-sm font-semibold">Georgian Polyphony & Folk Fusion</span>
+                                    <span class="text-xs text-stone-400">Friday & Saturday Nights</span>
+                                </div>
+                            </div>
+                            <span class="text-xs text-amber-400 font-semibold bg-amber-500/10 px-3 py-1 rounded-full border border-amber-500/20">Weekend Special</span>
+                        </div>
+
+                        <div class="p-3.5 rounded-xl bg-brick-950/90 border border-brick-800 flex justify-between items-center">
+                            <div class="flex items-center gap-3">
+                                <i class="fa-solid fa-sax-hot text-amberGold-400"></i>
+                                <div>
+                                    <span class="block text-white text-sm font-semibold">Soft Lounge & Acoustic Jazz</span>
+                                    <span class="text-xs text-stone-400">Sunday Evenings</span>
+                                </div>
+                            </div>
+                            <span class="text-xs text-amberGold-400 font-semibold bg-amberGold-500/10 px-3 py-1 rounded-full border border-amberGold-500/20">Sunday Vibe</span>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Interactive Audio / Atmosphere Visual -->
+                <div class="lg:col-span-6">
+                    <div class="rounded-3xl bg-brick-950 border border-brick-800 p-8 shadow-2xl relative overflow-hidden amber-glow">
+                        <div class="relative z-10 text-center space-y-6">
+                            <div class="w-20 h-20 rounded-full bg-gradient-to-tr from-amberGold-500 to-brick-500 text-brick-950 mx-auto flex items-center justify-center text-3xl shadow-lg">
+                                <i class="fa-solid fa-music"></i>
+                            </div>
+                            
+                            <div>
+                                <h3 class="font-serif text-2xl text-white font-bold mb-2">Immersive Acoustic Ambience</h3>
+                                <p class="text-stone-300 text-xs max-w-sm mx-auto">Experience the unique blend of historic Wine Rise charm and live acoustic songs paired with fine Georgian wine.</p>
+                            </div>
+
+                            <!-- Interactive Sound Simulation Button -->
+                            <button id="audio-toggle-btn" onclick="toggleAudioSimulation()" class="px-6 py-3 bg-brick-900 border border-amberGold-500/50 hover:bg-brick-800 text-amberGold-400 font-bold rounded-full text-xs uppercase tracking-widest transition-all inline-flex items-center gap-2">
+                                <i class="fa-solid fa-play" id="audio-icon"></i> Preview Live Ambient Vibe
+                            </button>
+                            <p id="audio-status" class="text-[11px] text-stone-400 italic h-4">Click to simulate acoustic background melody</p>
+                        </div>
+                    </div>
+                </div>
+
+            </div>
+        </div>
+    </section>
+
+    <!-- REVIEWS SECTION -->
+    <section id="reviews" class="py-24 bg-brick-950 relative">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="text-center max-w-3xl mx-auto mb-16 space-y-3">
+                <div class="inline-flex items-center gap-2 text-amberGold-400 text-xs font-semibold uppercase tracking-widest">
+                    <i class="fa-solid fa-star"></i> Verified Google Guest Reviews
+                </div>
+                <h2 class="font-serif text-4xl sm:text-5xl text-white font-bold">4.7 ★ Rated by 203+ Guests</h2>
+                <p class="text-stone-400 text-sm">Here is what diners say about their evening at Bricks Restaurant on Wine Rise.</p>
+            </div>
+
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-8">
+                
+                <!-- Review Card 1 -->
+                <div class="p-8 rounded-2xl bg-cardDark border border-brick-800 flex flex-col justify-between relative hover:border-amberGold-500/40 transition-all">
+                    <div class="space-y-4">
+                        <div class="flex text-amberGold-400 text-sm gap-1">
+                            <i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i>
+                        </div>
+                        <p class="text-stone-300 text-sm italic leading-relaxed">
+                            "Amazing live acoustic music and delicious Chkmeruli! The creamy garlic sauce with fresh bread was out of this world. The exposed brick dining space gives such a cozy vibe."
+                        </p>
+                    </div>
+                    <div class="mt-6 pt-4 border-t border-white/10 flex items-center justify-between">
+                        <div>
+                            <span class="block text-white font-semibold text-sm">David Miller</span>
+                            <span class="text-xs text-stone-400">Google Reviewer</span>
+                        </div>
+                        <span class="text-xs text-amberGold-400"><i class="fa-brands fa-google"></i> Verified</span>
+                    </div>
+                </div>
+
+                <!-- Review Card 2 -->
+                <div class="p-8 rounded-2xl bg-cardDark border border-brick-800 flex flex-col justify-between relative hover:border-amberGold-500/40 transition-all">
+                    <div class="space-y-4">
+                        <div class="flex text-amberGold-400 text-sm gap-1">
+                            <i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i>
+                        </div>
+                        <p class="text-stone-300 text-sm italic leading-relaxed">
+                            "Located right on Wine Rise in Old Tbilisi. Great price range (around 30-40 GEL per person for food & wine). The pizza Margherita was super fresh and the house wine was fantastic."
+                        </p>
+                    </div>
+                    <div class="mt-6 pt-4 border-t border-white/10 flex items-center justify-between">
+                        <div>
+                            <span class="block text-white font-semibold text-sm">Anna K.</span>
+                            <span class="text-xs text-stone-400">Dined this month</span>
+                        </div>
+                        <span class="text-xs text-amberGold-400"><i class="fa-brands fa-google"></i> Verified</span>
+                    </div>
+                </div>
+
+                <!-- Review Card 3 -->
+                <div class="p-8 rounded-2xl bg-cardDark border border-brick-800 flex flex-col justify-between relative hover:border-amberGold-500/40 transition-all">
+                    <div class="space-y-4">
+                        <div class="flex text-amberGold-400 text-sm gap-1">
+                            <i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i>
+                        </div>
+                        <p class="text-stone-300 text-sm italic leading-relaxed">
+                            "The live guitar performance made our evening so special. Friendly staff, great Odjakhuri and herb soup. Highly recommend reserving a table near the performance area."
+                        </p>
+                    </div>
+                    <div class="mt-6 pt-4 border-t border-white/10 flex items-center justify-between">
+                        <div>
+                            <span class="block text-white font-semibold text-sm">Giorgi T.</span>
+                            <span class="text-xs text-stone-400">Local Guide</span>
+                        </div>
+                        <span class="text-xs text-amberGold-400"><i class="fa-brands fa-google"></i> Verified</span>
+                    </div>
+                </div>
+
+            </div>
+        </div>
+    </section>
+
+    <!-- LOCATION & FOOTER SECTION -->
+    <footer id="contact" class="bg-brick-950 border-t border-brick-800 pt-20 pb-12">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="grid grid-cols-1 lg:grid-cols-12 gap-12 pb-16 border-b border-white/10">
+                
+                <!-- Contact Info & Hours -->
+                <div class="lg:col-span-5 space-y-6">
+                    <div class="flex items-center gap-3">
+                        <div class="w-10 h-10 rounded-xl border border-amberGold-500/50 bg-brick-900 flex items-center justify-center text-amberGold-400">
+                            <i class="fa-solid fa-cubes text-lg"></i>
+                        </div>
+                        <span class="font-serif text-3xl text-white font-bold">BRICKS</span>
+                    </div>
+
+                    <p class="text-stone-400 text-sm leading-relaxed max-w-md">
+                        Authentic Georgian & European dining with nightly live acoustic music at 17 Wine Rise, Tbilisi.
+                    </p>
+
+                    <div class="space-y-4 text-sm text-stone-300">
+                        <div class="flex items-start gap-3">
+                            <i class="fa-solid fa-location-dot text-amberGold-400 mt-1"></i>
+                            <div>
+                                <span class="font-semibold text-white block">Address:</span>
+                                <span>17 Wine Rise, Tbilisi 0103, Georgia</span>
+                                <button onclick="copyAddress()" class="ml-2 text-xs text-amberGold-400 underline hover:text-amberGold-300" id="copy-btn">Copy Address</button>
+                            </div>
+                        </div>
+
+                        <div class="flex items-start gap-3">
+                            <i class="fa-solid fa-phone text-amberGold-400 mt-1"></i>
+                            <div>
+                                <span class="font-semibold text-white block">Phone Reservations:</span>
+                                <a href="tel:555321616" class="hover:text-amberGold-400 transition-colors font-mono">+995 555 32 16 16</a>
+                            </div>
+                        </div>
+
+                        <div class="flex items-start gap-3">
+                            <i class="fa-solid fa-clock text-amberGold-400 mt-1"></i>
+                            <div>
+                                <span class="font-semibold text-white block">Opening Hours:</span>
+                                <span>Monday – Sunday: 11:00 AM – 12:00 AM Midnight</span>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Social Links -->
+                    <div class="flex gap-4 pt-2">
+                        <a href="https://facebook.com" target="_blank" rel="noopener" class="w-10 h-10 rounded-full bg-brick-900 border border-brick-800 flex items-center justify-center text-stone-300 hover:text-amberGold-400 hover:border-amberGold-500 transition-all">
+                            <i class="fa-brands fa-facebook-f"></i>
+                        </a>
+                        <a href="https://instagram.com" target="_blank" rel="noopener" class="w-10 h-10 rounded-full bg-brick-900 border border-brick-800 flex items-center justify-center text-stone-300 hover:text-amberGold-400 hover:border-amberGold-500 transition-all">
+                            <i class="fa-brands fa-instagram"></i>
+                        </a>
+                        <a href="https://glovoapp.com" target="_blank" rel="noopener" class="w-10 h-10 rounded-full bg-brick-900 border border-brick-800 flex items-center justify-center text-amber-400 hover:border-amber-400 transition-all">
+                            <i class="fa-solid fa-motorcycle"></i>
+                        </a>
+                    </div>
+                </div>
+
+                <!-- Styled Interactive Map Card -->
+                <div class="lg:col-span-7">
+                    <div class="rounded-2xl bg-brick-900 border border-brick-800 p-6 shadow-2xl relative overflow-hidden h-full flex flex-col justify-between">
+                        <div>
+                            <div class="flex justify-between items-center mb-4">
+                                <h3 class="font-serif text-2xl text-white font-bold">Find Us on Wine Rise</h3>
+                                <span class="text-xs bg-brick-800 text-stone-200 px-3 py-1 rounded-full border border-brick-700">Avlabari / Old Tbilisi</span>
+                            </div>
+                            <p class="text-xs text-stone-400 mb-6">Located directly on historic 17 Wine Rise, just steps from Avlabari Metro & Rike Park.</p>
+                        </div>
+
+                        <!-- Map Pin Overlay Graphic -->
+                        <div class="relative w-full h-64 rounded-xl overflow-hidden bg-brick-950 border border-brick-800 flex items-center justify-center">
+                            <div class="absolute inset-0 opacity-40 bg-[radial-gradient(#b84a39_1px,transparent_1px)] [background-size:16px_16px]"></div>
+                            
+                            <div class="relative z-10 text-center space-y-2">
+                                <div class="w-12 h-12 rounded-full bg-amberGold-500 text-brick-950 mx-auto flex items-center justify-center shadow-lg shadow-amberGold-500/30 animate-bounce">
+                                    <i class="fa-solid fa-utensils text-xl"></i>
+                                </div>
+                                <div class="bg-brick-950/90 border border-amberGold-500/50 backdrop-blur px-4 py-2 rounded-xl text-center shadow-xl">
+                                    <p class="text-white font-serif font-bold text-sm">Bricks Restaurant</p>
+                                    <p class="text-[11px] text-stone-300">17 Wine Rise, Tbilisi 0103</p>
+                                </div>
+                            </div>
+
+                            <a href="https://maps.google.com/?q=17+Wine+Rise+Tbilisi" target="_blank" class="absolute bottom-4 right-4 bg-amberGold-500 text-brick-950 px-4 py-2 rounded-lg text-xs font-bold uppercase tracking-wider shadow-lg hover:bg-amberGold-400 transition-all flex items-center gap-2">
+                                Open in Google Maps <i class="fa-solid fa-arrow-up-right-from-square"></i>
+                            </a>
+                        </div>
+                    </div>
+                </div>
+
+            </div>
+
+            <div class="pt-8 flex flex-col sm:flex-row items-center justify-between text-xs text-stone-500 gap-4">
+                <p>&copy; 2026 Bricks Restaurant Tbilisi. All rights reserved.</p>
+                <div class="flex gap-6">
+                    <a href="#" class="hover:text-stone-300 transition-colors">Privacy Policy</a>
+                    <a href="#" class="hover:text-stone-300 transition-colors">Terms of Service</a>
+                    <a href="#about" class="hover:text-stone-300 transition-colors">Back to Top</a>
+                </div>
+            </div>
+        </div>
+    </footer>
+
+    <!-- RESERVATION MODAL -->
+    <div id="reservation-modal" class="fixed inset-0 z-50 hidden flex items-center justify-center p-4 bg-black/80 backdrop-blur-sm transition-opacity">
+        <div class="bg-brick-900 border border-brick-700 rounded-3xl max-w-lg w-full p-6 sm:p-8 relative shadow-2xl overflow-y-auto max-h-[90vh]">
+            
+            <button onclick="closeModal()" class="absolute top-5 right-5 text-stone-400 hover:text-white p-2">
+                <i class="fa-solid fa-xmark text-xl"></i>
+            </button>
+
+            <div class="text-center mb-6">
+                <div class="w-12 h-12 rounded-full bg-amberGold-500/10 text-amberGold-400 border border-amberGold-500/30 flex items-center justify-center mx-auto mb-3">
+                    <i class="fa-regular fa-calendar-check text-xl"></i>
+                </div>
+                <h3 class="font-serif text-3xl text-white font-bold">Reserve a Table</h3>
+                <p class="text-stone-300 text-xs mt-1">Bricks Restaurant · 17 Wine Rise, Tbilisi</p>
+            </div>
+
+            <form id="booking-form" onsubmit="handleReservation(event)" class="space-y-4">
+                <div>
+                    <label class="block text-xs uppercase tracking-wider text-stone-300 mb-1">Full Name</label>
+                    <input type="text" required placeholder="e.g. Alex Rossi" class="w-full bg-brick-950 border border-brick-800 rounded-xl px-4 py-3 text-sm text-white focus:outline-none focus:border-amberGold-500 transition-colors" />
+                </div>
+
+                <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                    <div>
+                        <label class="block text-xs uppercase tracking-wider text-stone-300 mb-1">Phone Number</label>
+                        <input type="tel" required placeholder="+995 555..." class="w-full bg-brick-950 border border-brick-800 rounded-xl px-4 py-3 text-sm text-white focus:outline-none focus:border-amberGold-500 transition-colors" />
+                    </div>
+                    <div>
+                        <label class="block text-xs uppercase tracking-wider text-stone-300 mb-1">Party Size</label>
+                        <select required class="w-full bg-brick-950 border border-brick-800 rounded-xl px-4 py-3 text-sm text-white focus:outline-none focus:border-amberGold-500 transition-colors">
+                            <option value="1">1 Guest</option>
+                            <option value="2" selected>2 Guests</option>
+                            <option value="3">3 Guests</option>
+                            <option value="4">4 Guests</option>
+                            <option value="5">5+ Group</option>
+                        </select>
+                    </div>
+                </div>
+
+                <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                    <div>
+                        <label class="block text-xs uppercase tracking-wider text-stone-300 mb-1">Date</label>
+                        <input type="date" required class="w-full bg-brick-950 border border-brick-800 rounded-xl px-4 py-3 text-sm text-white focus:outline-none focus:border-amberGold-500 transition-colors" />
+                    </div>
+                    <div>
+                        <label class="block text-xs uppercase tracking-wider text-stone-300 mb-1">Time</label>
+                        <input type="time" required value="20:00" class="w-full bg-brick-950 border border-brick-800 rounded-xl px-4 py-3 text-sm text-white focus:outline-none focus:border-amberGold-500 transition-colors" />
+                    </div>
+                </div>
+
+                <div>
+                    <label class="block text-xs uppercase tracking-wider text-stone-300 mb-2">Seating Area Preference</label>
+                    <div class="grid grid-cols-2 gap-3">
+                        <label class="flex items-center gap-3 p-3 rounded-xl bg-brick-950 border border-brick-800 cursor-pointer hover:border-amberGold-500/50">
+                            <input type="radio" name="seating" value="live-music" checked class="text-amberGold-500 focus:ring-0">
+                            <div>
+                                <span class="block text-xs font-semibold text-white">Near Live Music</span>
+                                <span class="block text-[10px] text-amberGold-400">Best view of performance</span>
+                            </div>
+                        </label>
+                        <label class="flex items-center gap-3 p-3 rounded-xl bg-brick-950 border border-brick-800 cursor-pointer hover:border-amberGold-500/50">
+                            <input type="radio" name="seating" value="cozy" class="text-amberGold-500 focus:ring-0">
+                            <div>
+                                <span class="block text-xs font-semibold text-white">Quiet Dining</span>
+                                <span class="block text-[10px] text-stone-400">Cozy brick alcove</span>
+                            </div>
+                        </label>
+                    </div>
+                </div>
+
+                <div>
+                    <label class="block text-xs uppercase tracking-wider text-stone-300 mb-1">Special Requests (Optional)</label>
+                    <textarea rows="2" placeholder="Anniversary, dietary preferences..." class="w-full bg-brick-950 border border-brick-800 rounded-xl px-4 py-2.5 text-sm text-white focus:outline-none focus:border-amberGold-500 transition-colors"></textarea>
+                </div>
+
+                <button type="submit" class="w-full py-4 bg-gradient-to-r from-amberGold-400 to-amberGold-500 text-brick-950 font-bold uppercase tracking-widest text-xs rounded-xl hover:brightness-110 transition-all shadow-lg">
+                    Confirm Table Request
+                </button>
+            </form>
+
+            <div id="booking-success" class="hidden text-center py-8 space-y-4">
+                <div class="w-16 h-16 rounded-full bg-amberGold-500/20 text-amberGold-400 border border-amberGold-500 flex items-center justify-center mx-auto text-2xl">
+                    <i class="fa-solid fa-check"></i>
+                </div>
+                <h4 class="font-serif text-2xl text-white font-bold">Table Reservation Sent!</h4>
+                <p class="text-stone-300 text-sm">Thank you for reserving at Bricks Restaurant. We will confirm your table shortly via SMS/Call.</p>
+                <button onclick="closeModal()" class="px-6 py-2.5 bg-brick-950 border border-brick-700 text-amberGold-400 text-xs uppercase tracking-wider font-semibold rounded-lg hover:bg-brick-800">
+                    Close Window
+                </button>
+            </div>
+
+        </div>
+    </div>
+
+    <!-- DISH DETAILS MODAL -->
+    <div id="dish-modal" class="fixed inset-0 z-50 hidden flex items-center justify-center p-4 bg-black/80 backdrop-blur-sm transition-opacity">
+        <div class="bg-brick-900 border border-brick-700 rounded-3xl max-w-md w-full p-6 relative shadow-2xl overflow-hidden">
+            
+            <button onclick="closeDishModal()" class="absolute top-4 right-4 text-stone-400 hover:text-white p-2 z-10 bg-brick-950/60 rounded-full">
+                <i class="fa-solid fa-xmark text-lg"></i>
+            </button>
+
+            <div class="rounded-2xl overflow-hidden mb-5 border border-brick-800 h-48 relative">
+                <img id="dish-img" src="" alt="Dish Preview" class="w-full h-full object-cover">
+                <span id="dish-tag" class="absolute bottom-3 left-3 px-3 py-1 rounded-full text-xs font-bold uppercase tracking-wider bg-amberGold-500 text-brick-950 shadow-md"></span>
+            </div>
+
+            <div class="space-y-3">
+                <div class="flex justify-between items-start">
+                    <h3 id="dish-title" class="font-serif text-2xl text-white font-bold"></h3>
+                    <span id="dish-price" class="text-amberGold-400 font-serif text-2xl font-bold"></span>
+                </div>
+                <p id="dish-desc" class="text-stone-300 text-sm leading-relaxed"></p>
+
+                <div class="pt-4 border-t border-brick-800 flex gap-3">
+                    <button onclick="closeDishModal(); openModal();" class="w-full py-3 bg-amberGold-500 text-brick-950 font-bold text-xs uppercase tracking-wider rounded-xl hover:bg-amberGold-400">
+                        Book Table to Taste
+                    </button>
+                </div>
+            </div>
+
+        </div>
+    </div>
+
+    <!-- JAVASCRIPT LOGIC -->
+    <script>
+        // Modal logic
+        function openModal() {
+            document.getElementById('reservation-modal').classList.remove('hidden');
+            document.body.style.overflow = 'hidden';
+        }
+
+        function closeModal() {
+            document.getElementById('reservation-modal').classList.add('hidden');
+            document.body.style.overflow = 'auto';
+            setTimeout(() => {
+                document.getElementById('booking-form').classList.remove('hidden');
+                document.getElementById('booking-success').classList.add('hidden');
+            }, 300);
+        }
+
+        function handleReservation(e) {
+            e.preventDefault();
+            document.getElementById('booking-form').classList.add('hidden');
+            document.getElementById('booking-success').classList.remove('hidden');
+        }
+
+        // Dish Modal Details
+        function openDishModal(title, price, desc, tag, img) {
+            document.getElementById('dish-title').innerText = title;
+            document.getElementById('dish-price').innerText = price;
+            document.getElementById('dish-desc').innerText = desc;
+            document.getElementById('dish-tag').innerText = tag;
+            document.getElementById('dish-img').src = img;
+
+            document.getElementById('dish-modal').classList.remove('hidden');
+            document.body.style.overflow = 'hidden';
+        }
+
+        function closeDishModal() {
+            document.getElementById('dish-modal').classList.add('hidden');
+            document.body.style.overflow = 'auto';
+        }
+
+        // Mobile Menu toggle
+        function toggleMobileMenu() {
+            const menu = document.getElementById('mobile-menu');
+            const icon = document.getElementById('menu-icon');
+            menu.classList.toggle('hidden');
+            if (menu.classList.contains('hidden')) {
+                icon.className = 'fa-solid fa-bars text-xl';
+            } else {
+                icon.className = 'fa-solid fa-xmark text-xl';
+            }
+        }
+
+        // Menu filter tab function
+        function filterMenu(category) {
+            const cards = document.querySelectorAll('.menu-card');
+            const tabs = document.querySelectorAll('.menu-tab');
+
+            tabs.forEach(tab => {
+                if (tab.dataset.cat === category) {
+                    tab.className = "menu-tab active px-5 py-2.5 rounded-full text-xs uppercase tracking-wider font-bold border transition-all bg-amberGold-500 text-brick-950 border-amberGold-500";
+                } else {
+                    tab.className = "menu-tab px-5 py-2.5 rounded-full text-xs uppercase tracking-wider font-semibold border border-brick-800 text-stone-300 hover:border-amberGold-500/50 hover:text-white transition-all";
+                }
+            });
+
+            cards.forEach(card => {
+                if (category === 'all' || card.classList.contains(category)) {
+                    card.style.display = 'flex';
+                } else {
+                    card.style.display = 'none';
+                }
+            });
+        }
+
+        // Copy address to clipboard
+        function copyAddress() {
+            const address = "17 Wine Rise, Tbilisi 0103, Georgia";
+            const textarea = document.createElement('textarea');
+            textarea.value = address;
+            document.body.appendChild(textarea);
+            textarea.select();
+            document.execCommand('copy');
+            document.body.removeChild(textarea);
+
+            const btn = document.getElementById('copy-btn');
+            btn.innerText = "Copied!";
+            setTimeout(() => {
+                btn.innerText = "Copy Address";
+            }, 2000);
+        }
+
+        // Interactive Audio Synthesizer (Tone-like Web Audio API simulation)
+        let audioCtx = null;
+        let isPlayingAudio = false;
+
+        function toggleAudioSimulation() {
+            const icon = document.getElementById('audio-icon');
+            const btn = document.getElementById('audio-toggle-btn');
+            const status = document.getElementById('audio-status');
+
+            if (!isPlayingAudio) {
+                isPlayingAudio = true;
+                icon.className = 'fa-solid fa-pause';
+                btn.classList.add('bg-amberGold-500', 'text-brick-950');
+                status.innerText = "Playing soothing warm acoustic guitar harmonics...";
+                playWarmAcousticNote();
+            } else {
+                isPlayingAudio = false;
+                icon.className = 'fa-solid fa-play';
+                btn.classList.remove('bg-amberGold-500', 'text-brick-950');
+                status.innerText = "Click to simulate acoustic background melody";
+            }
+        }
+
+        function playWarmAcousticNote() {
+            if (!isPlayingAudio) return;
+
+            try {
+                if (!audioCtx) {
+                    audioCtx = new (window.AudioContext || window.webkitAudioContext)();
+                }
+
+                const osc = audioCtx.createOscillator();
+                const gain = audioCtx.createGain();
+
+                // Gentle warm frequencies (Pentatonic acoustic scale notes)
+                const freqs = [196, 220, 293.66, 329.63, 392, 440];
+                const freq = freqs[Math.floor(Math.random() * freqs.length)];
+
+                osc.type = 'sine';
+                osc.frequency.setValueAtTime(freq, audioCtx.currentTime);
+
+                gain.gain.setValueAtTime(0.01, audioCtx.currentTime);
+                gain.gain.exponentialRampToValueAtTime(0.12, audioCtx.currentTime + 0.1);
+                gain.gain.exponentialRampToValueAtTime(0.0001, audioCtx.currentTime + 2.5);
+
+                osc.connect(gain);
+                gain.connect(audioCtx.destination);
+
+                osc.start();
+                osc.stop(audioCtx.currentTime + 2.5);
+
+                setTimeout(() => {
+                    if (isPlayingAudio) playWarmAcousticNote();
+                }, 1200 + Math.random() * 800);
+            } catch (e) {
+                console.log("Audio Context not permitted yet");
+            }
+        }
+    </script>
+</body>
+</html>
